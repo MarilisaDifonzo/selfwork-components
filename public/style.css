@@ -62,4 +62,11 @@
     row-gap: 30px;
 } 
 
+.navbar {
+    background-color: darkorange !important;
+}
 
+.navbar .nav-link,
+.navbar .navbar-brand {
+    color: white !important;
+}
