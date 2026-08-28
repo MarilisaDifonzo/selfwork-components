@@ -5,15 +5,30 @@
         </div>
         <div class="row justify-content-center">
             <div class="col-12 col-md-8">
-                <form method="post" action="{{route('product.submit')}}">
+               
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
+                <form method="post" action="{{route('product.submit')}}" enctype="multipart/form-data">
                     @csrf
   <div class="mb-3">
     <label for="title" class="form-label">Prodotto:</label>
-    <input type="text" name="title" class="form-control" id="title" aria-describedby="titleHelp">
+    <input type="text" name="title" class="form-control" id="title" aria-describedby="titleHelp" value="{{old('title')}}">
   </div>
   <div class="mb-3">
     <label for="categories" class="form-label">Categorie:</label>
-    <input type="text" name="categories" class="form-control" id="categories" aria-describedby="categoriesHelp">
+    <input type="text" name="categories" class="form-control" id="categories" aria-describedby="categoriesHelp" value="{{old('categories')}}">
+  </div>
+    <div class="mb-3">
+    <label for="img" class="form-label">Inserisci la foto</label>
+    <input type="file" name="img" class="form-control" id="img" aria-describedby="categoriesHelp" value="{{old('')}}">
   </div>
 
 

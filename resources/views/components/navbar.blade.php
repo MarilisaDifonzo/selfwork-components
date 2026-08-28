@@ -17,12 +17,14 @@
         </li>
             <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Catalogo
+           I miei servizi
           </a>
 
           <ul class="dropdown-menu">
             <li><a class="dropdown-item" href="{{route('product.list')}}">Tutti i miei prodotti</a></li>
+            <li><a class="dropdown-item" href="{{route('product.create')}}">Inserisci il tuo prodotto</a></li>
           </ul>
+</li>
     </div>
   </div>
 </nav>

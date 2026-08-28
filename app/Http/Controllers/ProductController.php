@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Http\Requests\ProductRequest;
 
 class ProductController extends Controller
 {
@@ -33,11 +34,12 @@ class ProductController extends Controller
         return view('product.create');
     }
 
-    public function store(Request $request)
+    public function store(ProductRequest $request)
     {
         $product = Product::create([
             'title' => $request->title,
             'categories' => $request->categories,
+            'img' => $request->file('img')->store('images', 'public')
         ]);
         
             return redirect()->route('homepage')->with('successMessage', 'Hai correttamente inserito il tuo prodotto');
