@@ -20,23 +20,26 @@ class ProductRequest extends FormRequest
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
-    public function rules(): array
+   public function rules(): array
     {
         return [
             'title' => 'required|min:3',
-            'categories' => 'required',
-            'img' => 'required|image'
+            'categories' => 'required|min:5',
+            'price' => 'required|numeric',
+            'description' => 'required|min:5'
         ];
     }
-
+    
     public function messages(){
         return [
             'title.required'=>'Il titolo è obbligatorio',
             'title.min'=>'Il titolo richiede più di 3 caratteri',
             'categories.required'=>'Il campo categorie è obbligatorio',
             'categories.min'=>'La categoria deve avere almeno 5 caratteri',
-            'img.required'=>'L\'immagine è obbligatoria',
-            'img.image'=>'Il file deve essere di tipo immagine'
+            'price.required' => 'Il prezzo è obbligatorio',
+            'price.numeric' => 'Il prezzo deve avere almeno un numero',
+            'description.required' => 'La descrizione del prodotto deve essere inserita',
+            'description.min' => 'La descrizione richiede più di 10 caratteri'
         ];
     }
 }

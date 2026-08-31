@@ -97,16 +97,12 @@
 
                     <ul class="dropdown-menu">
                         <li>
-                            <a class="dropdown-item"
-                               href="{{ route('product.list') }}">
-                                Tutti i miei prodotti
+                            <a class="dropdown-item" href="{{ route('product.index') }}"> Tutti i miei prodotti
                             </a>
                         </li>
 
                         <li>
-                            <a class="dropdown-item"
-                               href="{{ route('product.create') }}">
-                                Inserisci il tuo prodotto
+                            <a class="dropdown-item" href="{{ route('product.create') }}"> Inserisci il tuo prodotto
                             </a>
                         </li>
                     </ul>

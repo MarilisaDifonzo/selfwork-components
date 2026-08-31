@@ -26,6 +26,15 @@
     <label for="categories" class="form-label">Categorie:</label>
     <input type="text" name="categories" class="form-control" id="categories" aria-describedby="categoriesHelp" value="{{old('categories')}}">
   </div>
+  <div class="mb-3">
+    <label for="price" class="form-label">Prezzo:</label>
+    <input type="text" name="price" class="form-control" id="price">
+</div>
+
+<div class="mb-3">
+    <label for="description" class="form-label">Descrizione:</label>
+    <textarea name="description" class="form-control" id="description"></textarea>
+</div>
     <div class="mb-3">
     <label for="img" class="form-label">Inserisci la foto</label>
     <input type="file" name="img" class="form-control" id="img" aria-describedby="categoriesHelp" value="{{old('')}}">

@@ -31,3 +31,9 @@ Route::get('/product/create', [ProductController::class, 'create'])
 Route::post('/product/submit', [ProductController::class, 'store'])
     ->middleware('auth')
     ->name('product.submit');
+
+Route::get('/product/index', [ProductController::class, 'index'])->name('product.index');
+Route::get('/product/show/{product}', [ProductController::class, 'show'])->name('product.show');
+Route::get('/product/edit/{product}', [ProductController::class, 'edit'])->name('product.edit');
+Route::put('/product/update/{product}', [ProductController::class, 'update'])->name('product.update');
+Route::delete('/product/delete/{product}', [ProductController::class, 'destroy'])->name('product.delete');

@@ -10,6 +10,6 @@ class Product extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'title', 'categories', 'img'
+        'title', 'categories', 'img', 'description', 'price'
     ];
 }
