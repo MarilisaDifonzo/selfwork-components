@@ -1,15 +1,29 @@
 <x-layout>
 
-<header>
-    <div class="container-fluid header">
-        <div class="row h-100 justify-content-center align-items-center">
-         <div class="col-md-6 col-12">
-            <h3 class="text-white text-center text-color"> {{ $user['name']}} {{ $user['surname']}}</h3>
-            <h4 class="text-white text-center text-color">{{ $user['role']}} </h4>
-         </div>
+    <div class="container py-5">
+
+        <h1 class="text-center mb-5">
+            {{ $user['name'] }} {{ $user['surname'] }}
+        </h1>
+
+
+        <div class="card mx-auto" style="max-width: 500px;">
+
+            <div class="card-body text-center">
+
+                <h2>
+                    {{ $user['name'] }}
+                    {{ $user['surname'] }}
+                </h2>
+
+                <h5 class="text-body-secondary">
+                    {{ $user['role'] }}
+                </h5>
+
+            </div>
+
+        </div>
+
     </div>
-</header>
-
-
 
 </x-layout>
