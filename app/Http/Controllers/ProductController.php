@@ -21,6 +21,18 @@ class ProductController extends Controller
         return view('product.create');
     }
 
+//     public function inserisciProdotti()
+// {
+//     Product::insert([
+//         ['id' => 1, 'title' => 'Coniglietti', 'categories' => 'Bomboniere', 'price' => 3.50, 'description' => 'Conigliettiper nascita o battesimo', 'img' => 'media/prodotti/coniglietti.jpg'],
+//         ['id' => 2, 'title' => 'Cubo sensoriale', 'categories' => 'Giochi per bambini', 'price' => 25, 'description' => 'Cubo sensoriale con materiali certificati', 'img' => 'media/prodotti/cubo.jpg'],
+//         ['id' => 3, 'title' => 'Fiocco nascita', 'categories' => 'Eventi', 'price' => 50, 'description' => 'Fiocco nascita in pannolenci', 'img' => 'media/prodotti/fiocco.nascita.jpg'],
+//         ['id' => 4, 'title' => 'Palline di Natale', 'categories' => 'Natale', 'price' => 5, 'description' => 'Palline personalizzabili', 'img' => 'media/prodotti/palline.natale.jpg'],
+//         ['id' => 5, 'title' => 'Torta scenografica', 'categories' => 'Eventi', 'price' => 50, 'description' => 'Torta scenografica in gomma eva', 'img' => 'media/prodotti/torta.jpg'],
+//         ['id' => 6, 'title' => 'Tovagliette colazione', 'categories' => 'Oggettistica', 'price' => 6, 'description' => 'Tovagliette con scritte a piacere', 'img' => 'media/prodotti/tovagliette.jpg'],
+//     ]);
+// }
+
     public function store(ProductRequest $request)
     {
         $product = Product::create([
