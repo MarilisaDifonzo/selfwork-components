@@ -6,14 +6,11 @@
 
             <div class="row h-100 justify-content-center align-items-center">
 
-
                 <div class="col-12">
 
                     <h2 class="display-5 text-white text-center text-color">
-
                         Dettagli del prodotto:
                         {{ $product->title }}
-
                     </h2>
 
                 </div>
@@ -48,7 +45,6 @@
                         <img
                             src="{{ Storage::url($product->img) }}"
                             alt="Foto di {{ $product->title }}"
-                            class="img-fluid"
                         >
 
                     @else
@@ -56,7 +52,6 @@
                         <img
                             src="https://picsum.photos/600/400"
                             alt="{{ $product->title }}"
-                            class="img-fluid"
                         >
 
                     @endif
