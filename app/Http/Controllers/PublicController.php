@@ -53,6 +53,11 @@ public function contactMe(Request $request)
      }
      return redirect(route('homepage'))->with('emailSent', "Hai correttamente inviato una mail");
 }
+
+public function profile()
+{
+    return view('profile');
+}
 }
 
 

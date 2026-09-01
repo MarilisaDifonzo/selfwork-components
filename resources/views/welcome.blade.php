@@ -17,6 +17,11 @@
             {{ session('successMessage')}}
         </div>
         @endif
+        @if (session()->has('successMessage'))
+        <div class="alert alert-danger">
+             {{ session('errorMessage') }}
+        </div>
+        @endif
         <div class="row h-100">
            <div class="col-12 d-flex justify-content-center align-items-center">
                 <h1 class=" display-1 fw-bold text-color"> Meraviglie fatte a mano</h1>

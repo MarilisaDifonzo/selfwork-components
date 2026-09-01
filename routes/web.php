@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\ProductController;
 
+
 Route::get('/', [PublicController::class, 'homepage'])->name('homepage');
 
 Route::get('/chi-sono', [PublicController::class, 'aboutMe'])->name('aboutMe');
@@ -37,3 +38,9 @@ Route::get('/product/show/{product}', [ProductController::class, 'show'])->name(
 Route::get('/product/edit/{product}', [ProductController::class, 'edit'])->name('product.edit');
 Route::put('/product/update/{product}', [ProductController::class, 'update'])->name('product.update');
 Route::delete('/product/delete/{product}', [ProductController::class, 'destroy'])->name('product.delete');
+Route::get('/user/profile', [PublicController::class, 'profile'])->name('user.profile');
+Route::middleware('auth')->group(function () {
+    Route::get('/user/profile', [PublicController::class, 'profile'])
+        ->name('user.profile');
+});
+

@@ -24,7 +24,7 @@ class ProductController extends Controller
 //     public function inserisciProdotti()
 // {
 //     Product::insert([
-//         ['id' => 1, 'title' => 'Coniglietti', 'categories' => 'Bomboniere', 'price' => 3.50, 'description' => 'Conigliettiper nascita o battesimo', 'img' => 'media/prodotti/coniglietti.jpg'],
+//         ['id' => 1, 'title' => 'Coniglietti', 'categories' => 'Bomboniere', 'price' => 3.50, 'description' => 'Coniglietti per nascita o battesimo', 'img' => 'media/prodotti/coniglietti.jpg'],
 //         ['id' => 2, 'title' => 'Cubo sensoriale', 'categories' => 'Giochi per bambini', 'price' => 25, 'description' => 'Cubo sensoriale con materiali certificati', 'img' => 'media/prodotti/cubo.jpg'],
 //         ['id' => 3, 'title' => 'Fiocco nascita', 'categories' => 'Eventi', 'price' => 50, 'description' => 'Fiocco nascita in pannolenci', 'img' => 'media/prodotti/fiocco.nascita.jpg'],
 //         ['id' => 4, 'title' => 'Palline di Natale', 'categories' => 'Natale', 'price' => 5, 'description' => 'Palline personalizzabili', 'img' => 'media/prodotti/palline.natale.jpg'],
@@ -40,7 +40,8 @@ class ProductController extends Controller
             'categories' => $request->categories,
             'price' => $request->price,
             'description' => $request->description,
-            'img' => $request->file('img')->store('images', 'public')
+            'img' => $request->file('img')->store('images', 'public'),
+            'user_id'=> Auth::user()->id
         ]);
 
         return redirect()
@@ -92,8 +93,11 @@ class ProductController extends Controller
     }
 
     public function destroy(Product $product)
-    {
+    { if (product->user_id == Auth::user()->id) { 
         $product->delete();
         return redirect()->route('homepage')->with('successMessage', 'Hai correttamente eliminato il prodotto');
+        }else {
+            return redirect()->route('homepage')->with('errorMessage', 'Non puoi vedere questa pagina');
+        }
     }
 }

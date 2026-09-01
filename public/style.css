@@ -1,4 +1,4 @@
-.header{
+.header {
     background-image: url('/media/sfondo.jpg');
     height: 95vh;
     background-position: center;
@@ -6,61 +6,101 @@
     background-size: cover;
 }
 
-.text-color{
+.text-color {
     color: darkorange;
     text-shadow: 4px 4px 2px rgba(0, 0, 0, 0.6);
 }
 
-.box{
-    border: dotted white 2px;
+.box {
+    border: 2px dotted white;
     min-height: 250px;
+    width: 100%;
     max-width: 250px;
     transition: all 0.5s;
     cursor: pointer;
 }
 
-.box:hover{
+.box:hover {
     border: 3px solid white;
     transform: translateY(-10px);
 }
 
-.icon{
+.icon {
     font-size: 50px;
 }
 
-.products{
-     background-image: url('/media/sfondo.jpg');
+.products {
+    background-image: url('/media/sfondo.jpg');
     min-height: 120vh;
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
+    padding: 50px 0;
 }
 
-.products img {
+.products .row {
+    row-gap: 30px;
+}
+
+.products .product-card {
+    width: 100% !important;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+.products .cardImg {
     width: 100%;
-    height: auto;
+    height: 220px;
     object-fit: cover;
     object-position: center;
 }
 
-.products .card {
-    height: 100%;
-}
-
-.products .card-body {
-    height: 300px;
+.products .product-card .card-body {
+    min-height: 280px;
+    height: auto;
+    padding: 20px;
     display: flex;
     flex-direction: column;
 }
 
-.products .card-body .btn {
-    margin-top: auto;
+.products .product-card .card-title {
+    margin-bottom: 10px;
 }
 
-.products .row{
-    row-gap: 30px;
-} 
+.products .card-category {
+    color: #777;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.products .card-price {
+    color: darkorange;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.products .card-text {
+    margin-bottom: 15px;
+}
+
+.products .card-author {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.products .card-buttons {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.products .card-buttons .btn {
+    width: 100%;
+}
 
 .navbar {
     background-color: darkorange !important;
@@ -69,4 +109,20 @@
 .navbar .nav-link,
 .navbar .navbar-brand {
     color: white !important;
+}
+
+@media (max-width: 767px) {
+    .products {
+        padding: 30px 15px;
+    }
+
+    .products .cardImg {
+        height: 200px;
+    }
+}
+
+@media (min-width: 768px) {
+    .products .product-card {
+        min-width: 0;
+    }
 }

@@ -10,13 +10,17 @@
             <div class="col-12 col-md-6">
                 <img src="{{ Storage::url($product->img) }}" alt="{{ $product->title}}">
             </div>
-            <div class="row">
+            @auth
+            @if (product->user_id == Auth::id())
+            <div class="row justify-content-center">
                 <form action="{{ route('product.delete', compact('product'))}}" method="post">
                     @csrf
                     @method('DELETE')
                     <button class="btn btn-danger" type="submit">Elimina il prodotto</button>
                 </form>
             </div>
+            @endif
+            @endauth
         </div>
     </div>
 </x-layout>
